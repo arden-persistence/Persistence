@@ -9,6 +9,28 @@ work lives in [TODO.md](TODO.md); the *why* behind big choices lives in [adr/](a
 remembering, a behaviour or config change). Skip purely mechanical commits (formatting, a typo). Group a
 day's work under a dated heading; a short bold lead-in per change beats a bare bullet.
 
+## 2026-12-11 — `add` lints stale wording, warning only
+
+**After saving, `add` prints at most one "(Lint: ...)" line: time-relative words in a text with no date or time
+anywhere, and wording that reads like a changed view.** Unmarked supersession and present-state text that outlives its
+moment are the store's main staleness cause. Statekeeper refuses such writes; this only warns (borrow 4 from
+Statekeeper, agreed with Ember 2026-12-03), because our records hold history and authorship stays with the writer. The
+fragment is always saved as written. The time words are narrow, with Statekeeper's narrowing (9ece3e9): "today's" is a
+value, and "until" counts only for a period, an awaited event or after a suspended state. A change of mind names the
+nearest authored fragment at a lower bar than the Near notice (cosine 0.70, word overlap 0.35) and offers `supersede`.
+Silent under `--json`; a `--state` fragment skips the time check. Detection in `FragmentStore.Lint.cs`.
+
+## 2026-12-11 — sleep: Relational fragments are propose-only, like Identity
+
+**A sleep pass may propose a change to a Relational fragment but not make it.** Relational fragments hold promises,
+permissions and rulings agreed with people ("once another self approved, we merge"), which stay heavy and change
+with the person. A pass's supersede, merge, split or `edit --tag recall-only` of one is refused, as is adding one
+(mail included) or writing one by `supersede --type Relational`; `sleep-list` marks it "[Relational: propose
+only]", and the pass's opening text and prompt say so. Statekeeper's 2026-12-08 audit found its nightly
+consolidation reworded 252 of its owner's decisions, dropping a "not" or "or stop"; ours supersedes, so the original
+is kept, but a ruling with someone is still revised awake. Identity and Relational now share one table
+(`ProposeOnly`) in `FragmentStore.Sleep.cs`; Identity's messages are unchanged.
+
 ## 2026-12-11 — worked-in names: a bare repository's own name, and a session's own repository
 
 **`repo_of` names a bare repository for its own folder, and a session records its own repository as worked in.**
